@@ -48,4 +48,3 @@ jobs:
             .env.*
             storage/**
             public/storage/**
-            bootstrap/cache/*.php

@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-
     const projectGrid = document.querySelector('.project-grid');
     const navButtons = document.querySelectorAll('.project-nav-buttons .nav-btn');
 
@@ -9,9 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
         projectGrid.style.display = 'flex';
         projectGrid.style.flexWrap = 'nowrap';
         projectGrid.style.overflowX = 'auto';
+        projectGrid.style.overflowY = 'hidden'; // Mencegah scrollbar vertikal muncul saat animasi translateY
         projectGrid.style.scrollBehavior = 'smooth';
         projectGrid.style.scrollSnapType = 'x mandatory';
-        projectGrid.style.paddingBottom = '0.5rem';
+        projectGrid.style.paddingBottom = '1.25rem'; // Ruang aman untuk shadow kartu
 
         document.querySelectorAll('.project-card').forEach((card) => {
             card.style.flex = '0 0 320px';
@@ -32,8 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
             nextBtn.addEventListener('click', () => scrollByCard(1));
         }
     }
-
-
 
     const headerEl = document.querySelector('.project-header');
     const cardEls = Array.from(document.querySelectorAll('.project-card'));
@@ -76,11 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(projectSection);
     }
 
-    const navProjectLink = document.querySelector('.nav-links a[href="#project"]');
+    const navProjectLink = document.querySelector('a[href="#project"]');
     if (navProjectLink) {
         navProjectLink.addEventListener('click', () => {
             setTimeout(playProjectIntro, 300);
         });
     }
-
 });

@@ -1,8 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700;800&display=swap");
 
 @import "navbar.css";
-@import "home.css";
+@import "tailwindcss";
+/*@import "home.css";*/
 @import "about.css";
 @import "project.css";
 @import "skills.css";
@@ -20,13 +21,16 @@
     --neo-green: #2fff2f;
     --neo-gray: #7d7d7d;
     --neo-white: #ffffff;
+    --bg-dark: #18191a;
+    --surface-dark: #15181c;
+    --accent-lime: #a3e635;
+    --accent-cyan: #22d3ee;
 }
 
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
 }
-
 
 .page-section {
     min-height: 100vh;
@@ -545,6 +549,127 @@ body {
         box-shadow: 4px 4px 0px 0px #000000;
         border: 3px solid #000000;
     }
+}
+
+.font-display {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.font-mono-code {
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* Background gelap dengan pola titik-titik teknis */
+.bg-cyber-dots {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.08) 1px,
+        transparent 1px
+    );
+    background-size: 24px 24px;
+}
+
+/* Efek bayangan biru/cyan tegas di belakang nama GANDHI RAHMAWAN */
+.hero-name-shadow {
+    position: relative;
+    display: inline-block;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px #000000;
+    z-index: 1;
+}
+
+.hero-name-shadow::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 100%;
+    height: 100%;
+    color: var(--accent-cyan);
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px #000000;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .hero-name-shadow {
+        -webkit-text-stroke: 5px #000000;
+    }
+
+    .hero-name-shadow::before {
+        top: 6px;
+        left: 6px;
+        -webkit-text-stroke: 5px #000000;
+    }
+}
+
+/* Tombol & Kartu Neo-Brutalist dengan efek tekan mekanik */
+.brutal-btn-lime {
+    background-color: var(--accent-lime);
+    color: #0e1012;
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.brutal-btn-lime:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--accent-cyan);
+}
+
+.brutal-btn-lime:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #000000;
+}
+
+.brutal-btn-cyan {
+    background-color: var(--surface-dark);
+    color: #ffffff;
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 4px 4px 0px var(--accent-cyan);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.brutal-btn-cyan:hover {
+    background-color: rgba(34, 211, 238, 0.1);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--accent-cyan);
+}
+
+.brutal-btn-cyan:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px var(--accent-cyan);
+}
+
+.terminal-card {
+    background-color: #121519;
+    border: 2px solid #2a3038;
+    box-shadow: 7px 7px 0px var(--accent-cyan);
+}
+
+/* Grid tipis di sudut kanan dalam terminal */
+.terminal-grid-bg {
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(34, 211, 238, 0.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(34, 211, 238, 0.05) 1px,
+            transparent 1px
+        );
+    background-size: 28px 28px;
 }
 
 /* =========================================

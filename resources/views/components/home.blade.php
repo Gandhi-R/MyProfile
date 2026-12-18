@@ -1,13 +1,10 @@
 <section id="home"
-    class="page-section bg-cyber-dots text-white min-h-[calc(100vh-5.5rem)] flex flex-col justify-between overflow-x-hidden border-b-2 border-black">
-
-    {{-- MAIN 2-COLUMN HERO CONTENT (Centered secara vertikal agar pas 1 layar) --}}
+    class="page-section bg-cyber-dots min-h-[calc(100vh-5.5rem)] flex flex-col justify-between overflow-x-hidden border-b-2 border-[#111315] dark:border-black">
     <div
         class="max-w-7xl w-full mx-auto my-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        {{-- Kolom Kiri: Identitas & CTA --}}
         <div class="lg:col-span-7 space-y-6 lg:space-y-7">
-            {{-- Status Pill --}}
+
             <div
                 class="hero-stagger inline-flex items-center gap-2.5 bg-[#a3e635] text-[#0e1012] font-mono-code font-bold text-xs sm:text-sm px-4 py-2 rounded-md border-2 border-black shadow-[4px_4px_0_#000000]">
                 <span class="w-2.5 h-2.5 rounded-full bg-black animate-ping"></span>
@@ -20,13 +17,12 @@
                     data-scramble="GANDHI RAHMAWAN">GANDHI RAHMAWAN</span>
             </h1>
 
-            {{-- Role Subtitle --}}
-            <p class="hero-stagger font-display font-bold text-2xl sm:text-3xl text-gray-100">
+            <p class="hero-stagger font-display font-bold text-2xl sm:text-3xl text-[#111315] dark:text-gray-100">
                 Cybersecurity Enthusiast &amp; Software Developer
             </p>
 
             {{-- Bio Singkat --}}
-            <p class="hero-stagger text-gray-300 text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed">
+            <p class="hero-staggertext-[#3f464e] dark:text-gray-300 text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed">
                 Building secure full-stack applications, analyzing network traffic, and exploring penetration testing at
                 Universitas Negeri Malang.
             </p>
@@ -40,7 +36,7 @@
 
                 <a href="#contact" data-magnetic
                     class="brutal-btn-cyan font-display font-bold text-sm sm:text-base px-7 py-3.5 rounded-lg inline-flex items-center gap-2.5">
-                    <img src="{{ asset('images/icons/logo-whatsapp.svg') }}" alt="WA" class="w-5 h-5">
+                    <img src="{{ asset('images/icons/logo-whatsapp.svg') }}" alt="WA" class="w-5 h-5 wa-icon">
                     <span>CHAT ON WHATSAPP</span>
                 </a>
 

@@ -4,6 +4,7 @@ import './skills.js';
 import './github.js';
 import './certificate.js';
 import './contact.js';
+import { initThemeToggle } from './theme';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -31,4 +32,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initMarquee();
     initScrollReveals();
     initReconTerminal();
+    initThemeToggle();
 });
